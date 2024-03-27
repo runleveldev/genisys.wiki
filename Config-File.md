@@ -1,6 +1,6 @@
 # Configuring Your Network and Server with Genisys: A Comprehensive Guide
 
-Welcome to the detailed guide on configuring your network and server using the provided configuration file for Genisys. This document serves as a comprehensive manual to understand and implement the settings within the configuration file effectively.
+This document serves as a comprehensive manual to understand and implement the settings within the configuration file effectively.
 
 ## Table of Contents
 
