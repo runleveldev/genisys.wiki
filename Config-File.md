@@ -20,6 +20,7 @@ This document serves as a comprehensive manual to understand and implement the s
 7. [DNSMasq Overrides](#dnsmasq-overrides)
 8. [Scripts and Automation](#scripts-and-automation)
 9. [Ansible Integration](#ansible-integration)
+10. [Example config.yml](#example-configyml)
 
 ## Introduction
 
@@ -99,10 +100,9 @@ Allows customization of DNSMasq settings, such as setting the server to non-auth
 - **Inventory and SSH Keys**: Configures Ansible integration with inventory file paths and SSH keys for playbook execution.
 - **Playbooks**: Lists Ansible playbooks to be run for server setup and management.
 
-This guide is designed to help you navigate and understand the configuration options available in your Genisys configuration file. Each section corresponds to a part of the configuration
-
 ## Example config.yml
-```yml
+
+```yaml
 ---
 Network:
   interface: "eth0"  # Network interface to be used for the network configuration
@@ -155,5 +155,3 @@ ansible:
   ssh-key: /etc/genisys/ssh/id_rsa  # SSH private key for running Ansible playbooks
   playbooks:
     - /etc/genisys/playbooks/firstrun.yaml  # List of Ansible playbooks to run
-
-```
