@@ -102,6 +102,8 @@ Allows customization of DNSMasq settings, such as setting the server to non-auth
 
 ## Example config.yml
 
+The default config location is (/etc/genisys.yaml)
+
 ```yaml
 ---
 Network:
