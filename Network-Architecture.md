@@ -13,3 +13,5 @@ On the WAN interface, Genisys configures a NodeJS server for user interaction. T
 # Network Diagram
 
 Below is a diagram showing an example network configuration for Genisys.
+
+![Diagram showing a Genisys host seperating a LAN network with 4 machines connected to DNS, DHCP, TFTP, FTP, and HTTP services from a WAN network connected to the internet](assets/Network Diagram.svg)
