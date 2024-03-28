@@ -100,3 +100,60 @@ Allows customization of DNSMasq settings, such as setting the server to non-auth
 - **Playbooks**: Lists Ansible playbooks to be run for server setup and management.
 
 This guide is designed to help you navigate and understand the configuration options available in your Genisys configuration file. Each section corresponds to a part of the configuration
+
+## Example config.yml
+```yml
+---
+Network:
+  interface: "eth0"  # Network interface to be used for the network configuration
+  subnet: "10.0.0.0/24"  # The IP range of the local network
+  netmask: "255.255.255.0"  # Netmask for the subnet to define the network boundary
+  ip: "10.0.0.1"  # Static IP address assigned to the interface
+  dhcp-ranges: "10.0.0.100-10.0.0.254"  # Range of IP addresses that the DHCP server can assign
+  dhcp-lease: "12h"  # Duration for which a DHCP lease is valid
+  no-dhcp: false  # Enable DHCP server (false means DHCP is enabled)
+  nat-requests: true  # Enable NAT to allow internet access for devices within the subnet
+  nat-interface: "eth1"  # Interface used for NAT to the outside network
+  tftp_directory: "/tftpboot"  # Directory for TFTP server files
+  tftp_port: "69"  # Port on which the TFTP server listens
+  dns-servers: "1.1.1.1"  # External DNS server for domain name resolution
+  no-dns: false  # Enable DNS service (false means DNS is enabled)
+  ftp:
+    directory: "/ftp"  # Directory for FTP server files
+    ftp-port: 20  # Port on which the FTP server listens
+  server:
+    port: 15206  # Preferred server port, must be available or will cause an exception
+    user: genisys  # User to run the server under, if server is started with root privileges
+    group: genisys  # Group to run the server under, attempts to use same name as user if not specified
+    working-directory: /srv/genisys  # Server's working directory, requires specific permissions
+    ssl:
+      cert: "path/to/cert.pem"  # Path to SSL certificate
+      key: "path/to/key.pem"  # Path to SSL key
+      password-file: "path/to/pass"  # If private key is encrypted, path to passphrase file
+OS:
+  os: "debian"  # Operating system to be used
+  version-name: bookworm  # Specific version name of the OS
+  target-architecture: amd64  # Target architecture for the OS
+Users:
+  root-login: true  # Enable root login
+  root-password: "<encrypted string>"  # Encrypted root password
+  username: "alice"  # Username for a user account
+  password: "<encrypted string>"  # Encrypted password for the user account
+  ssh-keys:
+    - "/path/to/id_rsa.pub"  # Absolute path to SSH public keys for user
+  sudoer: true  # Grant sudo privileges to the specified user
+Applications:
+  - curl  # List of applications to be installed on the system
+DNSMasq Overrides:
+  authoritative: false  # Set DNSMasq server to non-authoritative mode
+Scripts: 
+  script-dir: "/scripts"  # Directory where scripts are stored
+  move-all: true  # Specifies whether all scripts should be moved
+  script-list: ["script1.sh"]  # List of scripts to execute
+ansible:
+  inventory: /var/genisys/inventory  # Specifies the inventory file for Ansible integration
+  ssh-key: /etc/genisys/ssh/id_rsa  # SSH private key for running Ansible playbooks
+  playbooks:
+    - /etc/genisys/playbooks/firstrun.yaml  # List of Ansible playbooks to run
+
+```
