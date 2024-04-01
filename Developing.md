@@ -54,7 +54,7 @@ Once you've installed the requisite version of NodeJS, installing meteor is a re
 
 # Building
 
-Building the Genisys project for deployment is currently a two step process. In general, the Meteor JS frontend is first built into a Tarball using the command `meteor build ../genisys/server/external` is ran from the "meteor-dev" directory. This generates the "meteor-dev.tar.gz" file in the Python package path. Next `poetry build` is ran from the project root. This creates the "dist" folder with two files, "genisys-${version}.tar.gz" and "genisys-${version}-py3-none-any.whl", where "${version}" corresponds to the "tool.poetry.version" field of the pyproject.toml.
+Building the Genisys project for deployment is currently a two step process. The Meteor JS frontend is first built into a Tarball using the command `meteor build ../genisys/server/external`, ran from the "meteor-dev" directory. This generates the "meteor-dev.tar.gz" file in the Python package path. Next `poetry build` is ran from the project root. This creates the "dist" folder with two files, "genisys-${version}.tar.gz" and "genisys-${version}-py3-none-any.whl", where "${version}" corresponds to the "tool.poetry.version" field of the pyproject.toml.
 
 At this point, the dist files can be pushed to PyPI with `poetry publish`, but there is currently a name conflict with an existing package named genisys on the office Python Package Index. Pending a rebrand, the package can only be published to a self-hosted package index or manually copied and installed to the target machine with Pip on that machine. See the [runtime dependencies]() article for more information on deployment.
 
