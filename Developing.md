@@ -8,7 +8,7 @@ This page describes the tools needed to develop on the Genisys project. The Geni
 
 The current version of Python supported by the Ubuntu 22.04 LTS release is Python 3.10.12 making this the target and supported version for development. You can refer to the [GitHub Actions](https://github.com/xeluior/genisys/actions/workflows/run_tests.yaml) to determine support for other Python 3 versions.
 
-If you are developing on Windows or MacOS, there is not an official Python 3.10.12 release that you can download. Installing the official 3.10.11 release from the [official downloads page](https://www.python.org/downloads/release/python-31011/) should suffice. If developing on Linux, it is best to use the version in your distribution's package manager, but you can use [Docker](https://hub.docker.com/_/python) or [Pyenv](https://github.com/pyenv/pyenv) if it does not match the Genisys project's target version.
+If you are developing on Windows or MacOS, there is not an official Python 3.10.12 release that you can download. Installing the 3.10.11 release from the [official downloads page](https://www.python.org/downloads/release/python-31011/) should suffice. If developing on Linux, it is best to use the version in your distribution's package manager, but you can use [Docker](https://hub.docker.com/_/python) or [Pyenv](https://github.com/pyenv/pyenv) if it does not match the Genisys project's target version.
 
 ## Poetry
 
